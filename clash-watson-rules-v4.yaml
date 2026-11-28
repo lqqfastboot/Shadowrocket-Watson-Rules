@@ -89,7 +89,7 @@ proxy-groups:
     type: fallback
     proxies:
       - US-Tampa
-      - US-Other
+      - US-All
       - Sweden
     url: https://www.gstatic.com/generate_204
     interval: 120
@@ -290,6 +290,29 @@ rules:
 
   # wczhsw.com 及其子域名强制直连（优先于海外分流）
   - DOMAIN-SUFFIX,wczhsw.com,DIRECT
+
+  # OpenAI / ChatGPT / Codex：坦帕 > 全美国 > 瑞典；优先于共享服务规则
+  - DOMAIN-SUFFIX,openai.com,OpenAI-US
+  - DOMAIN-SUFFIX,chatgpt.com,OpenAI-US
+  - DOMAIN-SUFFIX,oaistatic.com,OpenAI-US
+  - DOMAIN-SUFFIX,oaiusercontent.com,OpenAI-US
+  - DOMAIN-SUFFIX,ct.sendgrid.net,OpenAI-US
+  - DOMAIN-SUFFIX,intercom.io,OpenAI-US
+  - DOMAIN-SUFFIX,intercomcdn.com,OpenAI-US
+  - DOMAIN-SUFFIX,oaistatsig.com,OpenAI-US
+  - DOMAIN,cdn.openaimerge.com,OpenAI-US
+  - DOMAIN,cdn.workos.com,OpenAI-US
+  - DOMAIN,challenges.cloudflare.com,OpenAI-US
+  - DOMAIN,forwarder.workos.com,OpenAI-US
+  - DOMAIN,frontend-apps-multi-region.workos.com,OpenAI-US
+  - DOMAIN,humb.apple.com,OpenAI-US
+  - DOMAIN,images.workoscdn.com,OpenAI-US
+  - DOMAIN,js.stripe.com,OpenAI-US
+  - DOMAIN,o207216.ingest.sentry.io,OpenAI-US
+  - DOMAIN,o33249.ingest.sentry.io,OpenAI-US
+  - DOMAIN,rum.browser-intake-datadoghq.com,OpenAI-US
+  - DOMAIN,setup.workos.com,OpenAI-US
+  - DOMAIN,workos.imgix.net,OpenAI-US
 
   # V4: narrow domain lists before broad GEOSITE matches; DIRECT is not original routing.
   - RULE-SET,Watson-Ads,AdBlock
@@ -494,11 +517,6 @@ rules:
   - GEOSITE,apple,Apple-US
   - IP-CIDR,17.0.0.0/8,Apple-US,no-resolve
 
-  # OpenAI / ChatGPT 全家桶 -> 美国坦帕优先，瑞典备用
-  - DOMAIN-SUFFIX,openai.com,OpenAI-US
-  - DOMAIN-SUFFIX,chatgpt.com,OpenAI-US
-  - DOMAIN-SUFFIX,oaistatic.com,OpenAI-US
-  - DOMAIN-SUFFIX,oaiusercontent.com,OpenAI-US
 
   # 其他 AI -> 美国坦帕优先，瑞典备用
   - DOMAIN-SUFFIX,perplexity.ai,OpenAI-US
