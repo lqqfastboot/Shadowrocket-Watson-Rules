@@ -42,7 +42,7 @@ proxy-groups:
   - name: Vietnam
     type: url-test
     include-all: true
-    filter: '(?i)(越南胡志明|Vietnam.*HCM|Ho Chi Minh)'
+    filter: '(?i)(越南胡志明|Vietnam.*HCM|Ho Chi Minh|越南-SE中转-(?:TUIC|vless))'
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 100
