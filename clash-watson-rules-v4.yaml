@@ -1,199 +1,114 @@
 # Watson Clash / Mihomo 轻量规则库 V4 (测试版)
 # 面向支持 proxy-groups + rules 的 iOS Clash 客户端规则库。
 # 不修改 DNS / TUN / 端口等客户端全局设置，不包含任何节点凭据。
-# 专用业务按各组顺序切换；Overseas 瑞典 > 越南 > 坦帕 > 全美国。
+# 固定 IP 模式：所有策略手动选择；原选项顺序保留，不自动故障切换。
 
 proxy-groups:
   - name: US-Tampa
-    type: url-test
+    type: select
     include-all: true
     filter: '(?i)(佛罗里达州.*坦帕|Tampa|Florida.*Tampa)'
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 100
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
-  # 美国全部地区节点自动测速；保留 US-Tampa 独立策略
+  # 美国全部地区节点手动选择；保留 US-Tampa 独立策略
   - name: US-All
-    type: url-test
+    type: select
     include-all: true
     filter: '(?i)(美国|United States|USA|US[-_ ]|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose)'
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 100
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # 美国其他地区节点（排除坦帕），作为 US-Tampa 的备用
   - name: US-Other
-    type: url-test
+    type: select
     include-all: true
     filter: '(?i)^(?!.*(?:Tampa|坦帕))(?=.*(?:美国|United States|USA|US[-_ ]|🇺🇸|Los Angeles|New York|Seattle|San Jose|洛杉矶|纽约|西雅图|圣何塞)).*$'
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 100
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: Vietnam
-    type: url-test
+    type: select
     include-all: true
     filter: '(?i)(越南胡志明|Vietnam.*HCM|Ho Chi Minh|越南-SE中转-TUIC|越南-SE中转-vless)'
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 100
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: Sweden
-    type: url-test
+    type: select
     include-all: true
     filter: '(?i)(瑞典|Sweden)'
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 100
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: US-Fallback
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-Other
       - Sweden
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: Apple-US
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-Other
       - Sweden
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: OpenAI-US
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-All
       - Sweden
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: Overseas
-    type: fallback
+    type: select
     proxies:
       - Sweden
       - Vietnam
       - US-Tampa
       - US-All
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # IBKR 盈透证券：坦帕优先，其他美国节点备用（不切换非美国出口）
   - name: IBKR-US
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-Other
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # Cindy 专用：美国坦帕优先，瑞典第一备用，越南第二备用
   - name: Cindy
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - Sweden
       - Vietnam
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # Claude AI 专用：坦帕优先，美国全部节点备用
   - name: Claude-AI
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-All
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # TikTok 专用：美国坦帕优先、全美国备用、瑞典兜底
   - name: TikTok
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-All
       - Sweden
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # Gemini 专用：美国坦帕优先、全美国备用、瑞典兜底
   - name: Gemini
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-All
       - Sweden
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: Developer
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-All
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: PayPal-US
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-Other
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   # Wise 默认瑞典，手动选择其他地区，不自动跨国
   - name: Wise
@@ -223,19 +138,14 @@ proxy-groups:
       - Vietnam
       - DIRECT
 
-  # Meta 全家桶：坦帕优先、全美国、瑞典、越南依次备用
+  # Meta 全家桶：默认坦帕，其他地区手动备用
   - name: Meta
-    type: fallback
+    type: select
     proxies:
       - US-Tampa
       - US-All
       - Sweden
       - Vietnam
-    url: https://www.gstatic.com/generate_204
-    interval: 120
-    lazy: true
-    timeout: 5000
-    max-failed-times: 3
 
   - name: AdBlock
     type: select
