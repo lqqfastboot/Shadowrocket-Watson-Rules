@@ -171,6 +171,33 @@ rules:
   # wczhsw.com 及其子域名强制直连（优先于海外分流）
   - DOMAIN-SUFFIX,wczhsw.com,DIRECT
 
+  # 中国大陆抖音 / 电商 / 视频 / 共享资源优先直连（不含 TikTok 国际版）
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyin.cn,DIRECT
+  - DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyinvod.com,DIRECT
+  - DOMAIN-SUFFIX,douyinpic.com,DIRECT
+  - DOMAIN-SUFFIX,douyinstatic.com,DIRECT
+  - DOMAIN-SUFFIX,douyinliving.com,DIRECT
+  - DOMAIN-SUFFIX,douyincdn.com,DIRECT
+  - DOMAIN-SUFFIX,douyinvideo.net,DIRECT
+  - DOMAIN-SUFFIX,amemv.com,DIRECT
+  - DOMAIN-SUFFIX,douyinec.com,DIRECT
+  - DOMAIN-SUFFIX,jinritemai.com,DIRECT
+  - DOMAIN-SUFFIX,temaiapi.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdapi.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdimg.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdstatic.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdvod.com,DIRECT
+  - DOMAIN-SUFFIX,snssdk.com,DIRECT
+  - DOMAIN-SUFFIX,byteimg.com,DIRECT
+  - DOMAIN-SUFFIX,bytegoofy.com,DIRECT
+  - DOMAIN-SUFFIX,pstatp.com,DIRECT
+  - DOMAIN-SUFFIX,bytedns.net,DIRECT
+  - DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
+  - DOMAIN-SUFFIX,bytecdn.cn,DIRECT
+  - DOMAIN-SUFFIX,bytegecko.com,DIRECT
+
   # OpenAI / ChatGPT / Codex：坦帕 > 全美国 > 瑞典；优先于共享服务规则
   - DOMAIN-SUFFIX,openai.com,OpenAI-US
   - DOMAIN-SUFFIX,chatgpt.com,OpenAI-US
@@ -373,14 +400,6 @@ rules:
   - DOMAIN-SUFFIX,maoyan.com,DIRECT
   - DOMAIN-SUFFIX,neixin.cn,DIRECT
 
-  # 抖音商城 / 电商
-  - DOMAIN-SUFFIX,douyinec.com,DIRECT
-  - DOMAIN-SUFFIX,jinritemai.com,DIRECT
-  - DOMAIN-SUFFIX,temaiapi.com,DIRECT
-  - DOMAIN-SUFFIX,ecombdapi.com,DIRECT
-  - DOMAIN-SUFFIX,ecombdimg.com,DIRECT
-  - DOMAIN-SUFFIX,ecombdstatic.com,DIRECT
-  - DOMAIN-SUFFIX,ecombdvod.com,DIRECT
 
   # Apple 普通下载与更新：明确域名优先，其他服务保留原美国策略
   - DOMAIN-SUFFIX,swcdn.apple.com,Apple-Services
