@@ -4,18 +4,13 @@
 # 固定 IP 模式：所有策略手动选择；原选项顺序保留，不自动故障切换。
 
 proxy-groups:
-  - name: US-Tampa
-    type: select
-    include-all: true
-    filter: '(?i)(佛罗里达州.*坦帕|Tampa|Florida.*Tampa)'
-
-  # 美国全部地区节点手动选择；保留 US-Tampa 独立策略
+  # 美国全部地区节点手动选择
   - name: US-All
     type: select
     include-all: true
     filter: '(?i)(美国|United States|USA|US[-_ ]|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose)'
 
-  # 美国其他地区节点（排除坦帕），作为 US-Tampa 的备用
+  # 美国其他地区节点（排除坦帕），手动备用
   - name: US-Other
     type: select
     include-all: true
@@ -34,21 +29,20 @@ proxy-groups:
   - name: US-Fallback
     type: select
     proxies:
-      - US-Tampa
+      - US-All
       - US-Other
       - Sweden
 
   - name: Apple-US
     type: select
     proxies:
-      - US-Tampa
+      - US-All
       - US-Other
       - Sweden
 
   - name: OpenAI-US
     type: select
     proxies:
-      - US-Tampa
       - US-All
       - Sweden
 
@@ -57,57 +51,52 @@ proxy-groups:
     proxies:
       - Sweden
       - Vietnam
-      - US-Tampa
       - US-All
 
-  # IBKR 盈透证券：坦帕优先，其他美国节点备用（不切换非美国出口）
+  # IBKR 盈透证券：美国全部节点优先，其他美国节点备用（不切换非美国出口）
   - name: IBKR-US
     type: select
     proxies:
-      - US-Tampa
+      - US-All
       - US-Other
 
-  # Cindy 专用：美国坦帕优先，瑞典第一备用，越南第二备用
+  # Cindy 专用：美国节点优先，瑞典和越南手动备用
   - name: Cindy
     type: select
     proxies:
-      - US-Tampa
+      - US-All
       - Sweden
       - Vietnam
 
-  # Claude AI 专用：坦帕优先，美国全部节点备用
+  # Claude AI 专用：美国节点手动选择
   - name: Claude-AI
     type: select
     proxies:
-      - US-Tampa
       - US-All
 
-  # TikTok 专用：美国坦帕优先、全美国备用、瑞典兜底
+  # TikTok 专用：美国节点优先、瑞典手动备用
   - name: TikTok
     type: select
     proxies:
-      - US-Tampa
       - US-All
       - Sweden
 
-  # Gemini 专用：美国坦帕优先、全美国备用、瑞典兜底
+  # Gemini 专用：美国节点优先、瑞典手动备用
   - name: Gemini
     type: select
     proxies:
-      - US-Tampa
       - US-All
       - Sweden
 
   - name: Developer
     type: select
     proxies:
-      - US-Tampa
       - US-All
 
   - name: PayPal-US
     type: select
     proxies:
-      - US-Tampa
+      - US-All
       - US-Other
 
   # Wise 默认瑞典，手动选择其他地区，不自动跨国
@@ -116,7 +105,6 @@ proxy-groups:
     proxies:
       - Sweden
       - Vietnam
-      - US-Tampa
       - US-All
 
   # 普通 Apple 下载及更新：默认直连，可手动切回原策略
@@ -126,23 +114,21 @@ proxy-groups:
       - DIRECT
       - Apple-US
 
-  # X / Twitter 独立可选策略；默认保持美国坦帕优先、瑞典备用
+  # X / Twitter 独立可选策略；默认保持美国节点优先、瑞典手动备用
   - name: X
     type: select
     proxies:
       - US-Fallback
-      - US-Tampa
       - US-All
       - Sweden
       - Overseas
       - Vietnam
       - DIRECT
 
-  # Meta 全家桶：默认坦帕，其他地区手动备用
+  # Meta 全家桶：默认美国节点，其他地区手动备用
   - name: Meta
     type: select
     proxies:
-      - US-Tampa
       - US-All
       - Sweden
       - Vietnam
@@ -198,7 +184,7 @@ rules:
   - DOMAIN-SUFFIX,bytecdn.cn,DIRECT
   - DOMAIN-SUFFIX,bytegecko.com,DIRECT
 
-  # OpenAI / ChatGPT / Codex：坦帕 > 全美国 > 瑞典；优先于共享服务规则
+  # OpenAI / ChatGPT / Codex：全美国 > 瑞典；优先于共享服务规则
   - DOMAIN-SUFFIX,openai.com,OpenAI-US
   - DOMAIN-SUFFIX,chatgpt.com,OpenAI-US
   - DOMAIN-SUFFIX,oaistatic.com,OpenAI-US
@@ -291,7 +277,7 @@ rules:
   - DOMAIN-SUFFIX,githubcopilot.com,OpenAI-US
 
   # Microsoft 全家桶（Office / Microsoft 365 / Outlook / OneDrive / Teams / Windows / Azure / Xbox）
-  # 美国坦帕优先、瑞典备用；放在国内直连和 GEOIP CN 前。
+  # 美国美国节点优先、瑞典备用；放在国内直连和 GEOIP CN 前。
   - DOMAIN-SUFFIX,microsoft.com,US-Fallback
   - DOMAIN-SUFFIX,microsoftonline.com,US-Fallback
   - DOMAIN-SUFFIX,microsoft365.com,US-Fallback
@@ -413,11 +399,11 @@ rules:
   - IP-CIDR,17.0.0.0/8,Apple-US,no-resolve
 
 
-  # 其他 AI -> 美国坦帕优先，瑞典备用
+  # 其他 AI -> 美国美国节点优先，瑞典备用
   - DOMAIN-SUFFIX,perplexity.ai,OpenAI-US
   - DOMAIN-SUFFIX,llama.com,OpenAI-US
 
-  # AI 全家桶扩展 -> 美国坦帕优先，瑞典备用
+  # AI 全家桶扩展 -> 美国美国节点优先，瑞典备用
   - DOMAIN-SUFFIX,grok.com,OpenAI-US
   - DOMAIN-SUFFIX,x.ai,OpenAI-US
   - DOMAIN-SUFFIX,cursor.com,OpenAI-US
@@ -453,11 +439,11 @@ rules:
   # Muse 系列模型及 Muse Code 文档；api.meta.ai / dev.meta.ai 已由 meta.ai 覆盖
   - DOMAIN-SUFFIX,musemuse.dev,Meta
 
-  # PayPal -> 美国坦帕优先、其他美国备用
+  # PayPal -> 美国美国节点优先、其他美国备用
   - DOMAIN-SUFFIX,paypal.com,PayPal-US
   - DOMAIN-SUFFIX,paypalobjects.com,PayPal-US
 
-  # TikTok -> 美国坦帕优先、全美国备用、瑞典兜底
+  # TikTok -> 美国节点优先、瑞典手动备用
   - GEOSITE,tiktok,TikTok
 
   # X / Twitter -> 独立 X 策略（默认 US-Fallback）
