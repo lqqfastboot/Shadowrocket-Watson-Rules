@@ -33,6 +33,15 @@ proxy-groups:
       - US-Other
       - Sweden
 
+  # AppleFlow-inspired split; Siri core stays DIRECT
+  - name: 'Apple 智能与中文 Siri 分流'
+    type: select
+    proxies:
+      - US-All
+      - Sweden
+      - Vietnam
+      - DIRECT
+
   - name: Apple-US
     type: select
     proxies:
@@ -156,6 +165,46 @@ rules:
 
   # wczhsw.com 及其子域名强制直连（优先于海外分流）
   - DOMAIN-SUFFIX,wczhsw.com,DIRECT
+
+  # AppleFlow: https://github.com/Kianuni/AppleFlow/blob/main/modules/AppleFlow.module
+  # Siri direct; Apple AI dedicated selector; existing AI services retain their groups
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+  - DOMAIN,gspe1-ssl.ls.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,api-siri-prod.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,smp-device-content.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,issuer.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,ropes.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,mask-api.icloud.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,mask-api.fe2.apple-dns.net,Apple 智能与中文 Siri 分流
+  - DOMAIN,mask.icloud.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,mask-h2.icloud.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,app.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.apple.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,apple-relay.mask.apple-dns.net,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com,Apple 智能与中文 Siri 分流
+  - DOMAIN,apple-carry-relay.cloudflare.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,cp4.cloudflare.com,Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,chat.com,OpenAI-US
+  - DOMAIN-SUFFIX,sora.com,OpenAI-US
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI-US
+  - DOMAIN,openai-api.arkoselabs.com,OpenAI-US
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,OpenAI-US
+  - DOMAIN-SUFFIX,host.livekit.cloud,OpenAI-US
+  - DOMAIN-SUFFIX,turn.livekit.cloud,OpenAI-US
+  - DOMAIN,lens.google.com,Gemini
+  - DOMAIN-SUFFIX,gemini.google.com,Gemini
+  - DOMAIN,gemini.gstatic.com,Gemini
+  - DOMAIN,proactivebackend-pa.googleapis.com,Gemini
+  - DOMAIN,robinfrontend-pa.googleapis.com,Gemini
+  - DOMAIN-SUFFIX,deepmind.google,Gemini
+  - DOMAIN-SUFFIX,claudeusercontent.com,Claude-AI
 
   # 中国大陆抖音 / 电商 / 视频 / 共享资源优先直连（不含 TikTok 国际版）
   - DOMAIN-SUFFIX,douyin.com,DIRECT
