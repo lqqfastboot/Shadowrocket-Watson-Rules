@@ -1,0 +1,724 @@
+# ============================================================
+# Watson iOS Clash · Pro V1.1 Compatibility (2026-12-29)
+# 依据可正常导入的 ios-mihomo-watson-v3.yaml 结构重建。
+# 仅覆写策略组、规则及 MRS 规则集，需合并现有节点订阅。
+# 固定组使用手动选择，无节点时请勿启用本配置。
+# ============================================================
+proxy-groups:
+  - name: 🔒 W-Fixed
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Lock.png
+    include-all: true
+
+  - name: 🌍 W-Overseas
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - ♻️ W-Auto
+      - 🖥️ W-All
+      - 🇺🇸 W-Tampa
+      - 🇭🇰 W-HongKong
+      - 🇯🇵 W-Japan
+      - 🇹🇼 W-Taiwan
+      - 🇸🇬 W-Singapore
+      - 🇺🇸 W-US
+
+  - name: 🤖 W-OpenAI
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 🟠 W-Claude
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Claude.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: ✨ W-Gemini
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/png/google-gemini.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 𝕏 W-X
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/X.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 🎵 W-TikTok
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: ♾️ W-Meta
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/kiki-rgb-00/kiki@main/Ti/Meta.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 💬 W-Cindy
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bot.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 💻 W-Developer
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 🪟 W-Microsoft
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 🍎 W-Apple
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple_2.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 🍎 W-Apple 智能与中文 Siri 分流
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple_Intelligence.png
+    proxies:
+      - 🔒 W-Fixed
+      - 🇺🇸 W-US
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: ▶️ W-YouTube
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+    proxies:
+      - 🌍 W-Overseas
+      - 🔒 W-Fixed
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - ♻️ W-Auto
+      - 🖥️ W-All
+
+  - name: 🔎 W-Google
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png
+    proxies:
+      - 🌍 W-Overseas
+      - 🔒 W-Fixed
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 🎬 W-International-Media
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png
+    proxies:
+      - 🌍 W-Overseas
+      - ♻️ W-Auto
+      - 🔒 W-Fixed
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: ✈️ W-Telegram
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
+    proxies:
+      - 🌍 W-Overseas
+      - 🔒 W-Fixed
+      - 🇸🇪 W-Sweden
+      - 🇻🇳 W-Vietnam
+      - 🖥️ W-All
+
+  - name: 💸 W-Wise
+    type: select
+    icon: https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/wise.svg
+    proxies:
+      - 🇸🇪 W-Sweden
+      - 🔒 W-Fixed
+      - 🇻🇳 W-Vietnam
+      - 🇺🇸 W-US
+
+  - name: 📈 W-IBKR
+    type: select
+    icon: https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/chart-candlestick.svg
+    proxies:
+      - 🇺🇸 W-US
+      - 🇺🇸 W-Tampa
+
+  - name: 💳 W-PayPal
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
+    proxies:
+      - 🇺🇸 W-US
+      - 🇺🇸 W-Tampa
+
+  - name: ⬇️ W-Apple-Downloads
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple_Update.png
+    proxies:
+      - DIRECT
+      - 🍎 W-Apple
+
+  - name: 🛑 W-AdBlock
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Reject.png
+    proxies:
+      - REJECT
+      - DIRECT
+
+  - name: 🇺🇸 W-US
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+    proxies:
+      - REJECT
+    include-all: true
+    filter: '(?i)(美国|United States|USA|\bUS\b|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose|坦帕|洛杉矶|纽约)'
+
+  - name: 🇺🇸 W-Tampa
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/US.png
+    proxies:
+      - REJECT
+    include-all: true
+    filter: '(?i)(Tampa|坦帕)'
+
+  - name: 🇸🇪 W-Sweden
+    type: select
+    icon: https://flagcdn.com/w80/se.png
+    include-all: true
+    filter: '(?i)(瑞典|Sweden|Stockholm|斯德哥尔摩|🇸🇪)'
+
+  - name: 🇻🇳 W-Vietnam
+    type: select
+    icon: https://flagcdn.com/w80/vn.png
+    include-all: true
+    filter: '(?i)(越南|Vietnam|Ho Chi Minh|HCM|\bVN\b|🇻🇳)'
+
+  - name: 🇭🇰 W-HongKong
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+    include-all: true
+    filter: '(?i)(香港|Hong Kong|HongKong|\bHK\b|🇭🇰)'
+
+  - name: 🇯🇵 W-Japan
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+    include-all: true
+    filter: '(?i)(日本|Japan|Tokyo|东京|\bJP\b|🇯🇵)'
+
+  - name: 🇹🇼 W-Taiwan
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+    include-all: true
+    filter: '(?i)(台湾|臺灣|Taiwan|\bTW\b|🇹🇼)'
+
+  - name: 🇸🇬 W-Singapore
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+    include-all: true
+    filter: '(?i)(新加坡|狮城|Singapore|\bSG\b|🇸🇬)'
+
+  - name: 🖥️ W-All
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png
+    include-all: true
+
+  - name: ♻️ W-Auto
+    type: url-test
+    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    include-all: true
+    url: https://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 80
+    lazy: true
+
+rules:
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - DOMAIN,localhost,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,home.arpa,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - IP-CIDR6,ff02::/16,DIRECT,no-resolve
+  - RULE-SET,private_ip,DIRECT,no-resolve
+  - RULE-SET,private_domain,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,wczhsw.com,DIRECT
+  - DOMAIN-SUFFIX,game.qq.com,DIRECT
+  - DOMAIN-SUFFIX,qqgame.qq.com,DIRECT
+  - DOMAIN-SUFFIX,ieg.com,DIRECT
+  - DOMAIN-SUFFIX,gtimg.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.com,DIRECT
+  - DOMAIN-SUFFIX,idqqimg.com,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,bilivideo.com,DIRECT
+  - DOMAIN-SUFFIX,biliapi.net,DIRECT
+  - DOMAIN-SUFFIX,hdslb.com,DIRECT
+  - DOMAIN-SUFFIX,biliapi.com,DIRECT
+  - DOMAIN-SUFFIX,appldnld.apple.com,⬇️ W-Apple-Downloads
+  - DOMAIN-SUFFIX,push.apple.com,DIRECT
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+  - DOMAIN,gspe1-ssl.ls.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,api-siri-prod.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,smp-device-content.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,issuer.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,ropes.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,mask-api.icloud.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,mask-api.fe2.apple-dns.net,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,mask.icloud.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,mask-h2.icloud.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,app.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.apple.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,apple-relay.mask.apple-dns.net,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN,apple-carry-relay.cloudflare.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,cp4.cloudflare.com,🍎 W-Apple 智能与中文 Siri 分流
+  - DOMAIN-SUFFIX,chat.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,sora.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,🤖 W-OpenAI
+  - DOMAIN,openai-api.arkoselabs.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,host.livekit.cloud,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,turn.livekit.cloud,🤖 W-OpenAI
+  - DOMAIN,lens.google.com,✨ W-Gemini
+  - DOMAIN-SUFFIX,gemini.google.com,✨ W-Gemini
+  - DOMAIN,gemini.gstatic.com,✨ W-Gemini
+  - DOMAIN,proactivebackend-pa.googleapis.com,✨ W-Gemini
+  - DOMAIN,robinfrontend-pa.googleapis.com,✨ W-Gemini
+  - DOMAIN-SUFFIX,deepmind.google,✨ W-Gemini
+  - DOMAIN-SUFFIX,claudeusercontent.com,🟠 W-Claude
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyin.cn,DIRECT
+  - DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyinvod.com,DIRECT
+  - DOMAIN-SUFFIX,douyinpic.com,DIRECT
+  - DOMAIN-SUFFIX,douyinstatic.com,DIRECT
+  - DOMAIN-SUFFIX,douyinliving.com,DIRECT
+  - DOMAIN-SUFFIX,douyincdn.com,DIRECT
+  - DOMAIN-SUFFIX,douyinvideo.net,DIRECT
+  - DOMAIN-SUFFIX,amemv.com,DIRECT
+  - DOMAIN-SUFFIX,douyinec.com,DIRECT
+  - DOMAIN-SUFFIX,jinritemai.com,DIRECT
+  - DOMAIN-SUFFIX,temaiapi.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdapi.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdimg.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdstatic.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdvod.com,DIRECT
+  - DOMAIN-SUFFIX,snssdk.com,DIRECT
+  - DOMAIN-SUFFIX,byteimg.com,DIRECT
+  - DOMAIN-SUFFIX,bytegoofy.com,DIRECT
+  - DOMAIN-SUFFIX,pstatp.com,DIRECT
+  - DOMAIN-SUFFIX,bytedns.net,DIRECT
+  - DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
+  - DOMAIN-SUFFIX,bytecdn.cn,DIRECT
+  - DOMAIN-SUFFIX,bytegecko.com,DIRECT
+  - DOMAIN-SUFFIX,chatgptusercontent.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,openai.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,chatgpt.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,oaistatic.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,oaiusercontent.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,ct.sendgrid.net,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,intercom.io,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,intercomcdn.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,oaistatsig.com,🤖 W-OpenAI
+  - DOMAIN,cdn.openaimerge.com,🤖 W-OpenAI
+  - DOMAIN,cdn.workos.com,🤖 W-OpenAI
+  - DOMAIN,challenges.cloudflare.com,🤖 W-OpenAI
+  - DOMAIN,forwarder.workos.com,🤖 W-OpenAI
+  - DOMAIN,frontend-apps-multi-region.workos.com,🤖 W-OpenAI
+  - DOMAIN,humb.apple.com,🤖 W-OpenAI
+  - DOMAIN,images.workoscdn.com,🤖 W-OpenAI
+  - DOMAIN,js.stripe.com,🤖 W-OpenAI
+  - DOMAIN,o207216.ingest.sentry.io,🤖 W-OpenAI
+  - DOMAIN,o33249.ingest.sentry.io,🤖 W-OpenAI
+  - DOMAIN,rum.browser-intake-datadoghq.com,🤖 W-OpenAI
+  - DOMAIN,setup.workos.com,🤖 W-OpenAI
+  - DOMAIN,workos.imgix.net,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,interactivebrokers.com,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.ca,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.ie,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.co.uk,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.co.in,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.co.jp,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.com.hk,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.com.sg,📈 W-IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.com.au,📈 W-IBKR
+  - DOMAIN-SUFFIX,ibkr.com,📈 W-IBKR
+  - DOMAIN-SUFFIX,ibkr.com.cn,📈 W-IBKR
+  - DOMAIN-SUFFIX,ibllc.com,📈 W-IBKR
+  - DOMAIN-SUFFIX,ibllc.com.cn,📈 W-IBKR
+  - DOMAIN,auth.cindy.app,💬 W-Cindy
+  - DOMAIN,chat.cindy.app,💬 W-Cindy
+  - DOMAIN,device-link.cindy.app,💬 W-Cindy
+  - DOMAIN,agent-net.cindy.app,💬 W-Cindy
+  - DOMAIN,oauth-broker.cindy.app,💬 W-Cindy
+  - DOMAIN,oss.cindy.app,💬 W-Cindy
+  - DOMAIN,heartbeat.cindy.app,💬 W-Cindy
+  - DOMAIN,webhook.cindy.app,💬 W-Cindy
+  - DOMAIN,model-access.cindy.app,💬 W-Cindy
+  - DOMAIN,llm-api.cindy.app,💬 W-Cindy
+  - DOMAIN,voice.cindy.app,💬 W-Cindy
+  - DOMAIN,github.cindy.app,💬 W-Cindy
+  - DOMAIN,xd-skillhub.cindy.app,💬 W-Cindy
+  - DOMAIN,cindy-skill-hub.cindy.app,💬 W-Cindy
+  - DOMAIN,plugin.cindy.app,💬 W-Cindy
+  - DOMAIN,hotfix.cindy.app,💬 W-Cindy
+  - DOMAIN,mobile-update.cindy.app,💬 W-Cindy
+  - DOMAIN,share.cindy.app,💬 W-Cindy
+  - DOMAIN,telegram-hook.cindy.app,💬 W-Cindy
+  - DOMAIN,x-hook.cindy.app,💬 W-Cindy
+  - DOMAIN,feishu-hook.cindy.app,💬 W-Cindy
+  - DOMAIN,slack-hook.cindy.app,💬 W-Cindy
+  - DOMAIN,gemini.google.com,✨ W-Gemini
+  - DOMAIN,aistudio.google.com,✨ W-Gemini
+  - DOMAIN,ai.google.dev,✨ W-Gemini
+  - DOMAIN,makersuite.google.com,✨ W-Gemini
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,✨ W-Gemini
+  - DOMAIN,generativelanguage.googleapis.com,✨ W-Gemini
+  - DOMAIN-SUFFIX,claude.ai,🟠 W-Claude
+  - DOMAIN-SUFFIX,anthropic.com,🟠 W-Claude
+  - DOMAIN-SUFFIX,claude.com,🟠 W-Claude
+  - DOMAIN-SUFFIX,npmjs.org,💻 W-Developer
+  - DOMAIN-SUFFIX,pypi.org,💻 W-Developer
+  - DOMAIN-SUFFIX,pythonhosted.org,💻 W-Developer
+  - DOMAIN-SUFFIX,github.com,💻 W-Developer
+  - DOMAIN-SUFFIX,cloudflare.com,💻 W-Developer
+  - DOMAIN-SUFFIX,jsdelivr.net,💻 W-Developer
+  - DOMAIN-SUFFIX,unpkg.com,💻 W-Developer
+  - DOMAIN-SUFFIX,tailwindcss.com,💻 W-Developer
+  - DOMAIN-SUFFIX,jquery.com,💻 W-Developer
+  - DOMAIN-SUFFIX,meta.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,facebook.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,facebook.net,♾️ W-Meta
+  - DOMAIN-SUFFIX,fb.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,fb.me,♾️ W-Meta
+  - DOMAIN-SUFFIX,fbcdn.net,♾️ W-Meta
+  - DOMAIN-SUFFIX,fbcdn.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,fbsbx.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,messenger.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,m.me,♾️ W-Meta
+  - DOMAIN-SUFFIX,instagram.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,instagram.net,♾️ W-Meta
+  - DOMAIN-SUFFIX,cdninstagram.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,ig.me,♾️ W-Meta
+  - DOMAIN-SUFFIX,threads.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,threads.net,♾️ W-Meta
+  - DOMAIN-SUFFIX,threadsusercontent.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,whatsapp.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,whatsapp.net,♾️ W-Meta
+  - DOMAIN-SUFFIX,wa.me,♾️ W-Meta
+  - DOMAIN-SUFFIX,oculus.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,oculuscdn.com,♾️ W-Meta
+  - DOMAIN-SUFFIX,meta.ai,♾️ W-Meta
+  - DOMAIN-SUFFIX,musemuse.dev,♾️ W-Meta
+  - DOMAIN-SUFFIX,paypal.com,💳 W-PayPal
+  - DOMAIN-SUFFIX,paypalobjects.com,💳 W-PayPal
+  - DOMAIN-SUFFIX,tiktok.com,🎵 W-TikTok
+  - DOMAIN-SUFFIX,tiktokv.com,🎵 W-TikTok
+  - DOMAIN-SUFFIX,tiktokcdn.com,🎵 W-TikTok
+  - DOMAIN-SUFFIX,musical.ly,🎵 W-TikTok
+  - DOMAIN-SUFFIX,x.com,𝕏 W-X
+  - DOMAIN-SUFFIX,twitter.com,𝕏 W-X
+  - DOMAIN-SUFFIX,twimg.com,𝕏 W-X
+  - DOMAIN-SUFFIX,t.co,𝕏 W-X
+  - DOMAIN-SUFFIX,tweetdeck.com,𝕏 W-X
+  - DOMAIN-SUFFIX,twitter.net,𝕏 W-X
+  - DOMAIN-SUFFIX,twtrdns.net,𝕏 W-X
+  - DOMAIN-SUFFIX,pscp.tv,𝕏 W-X
+  - DOMAIN-SUFFIX,periscope.tv,𝕏 W-X
+  - DOMAIN-SUFFIX,youtube.com,▶️ W-YouTube
+  - DOMAIN-SUFFIX,youtu.be,▶️ W-YouTube
+  - DOMAIN-SUFFIX,googlevideo.com,▶️ W-YouTube
+  - DOMAIN-SUFFIX,ytimg.com,▶️ W-YouTube
+  - DOMAIN-SUFFIX,youtube-nocookie.com,▶️ W-YouTube
+  - DOMAIN-SUFFIX,netflix.com,🎬 W-International-Media
+  - DOMAIN-SUFFIX,nflxvideo.net,🎬 W-International-Media
+  - DOMAIN-SUFFIX,nflximg.net,🎬 W-International-Media
+  - DOMAIN-SUFFIX,nflxso.net,🎬 W-International-Media
+  - DOMAIN-SUFFIX,disneyplus.com,🎬 W-International-Media
+  - DOMAIN-SUFFIX,disney-plus.net,🎬 W-International-Media
+  - DOMAIN-SUFFIX,bamgrid.com,🎬 W-International-Media
+  - DOMAIN-SUFFIX,max.com,🎬 W-International-Media
+  - DOMAIN-SUFFIX,hulu.com,🎬 W-International-Media
+  - DOMAIN-SUFFIX,spotify.com,🎬 W-International-Media
+  - DOMAIN-SUFFIX,wise.com,💸 W-Wise
+  - DOMAIN-SUFFIX,transferwise.com,💸 W-Wise
+  - DOMAIN-SUFFIX,googleapis.com,🔎 W-Google
+  - DOMAIN-SUFFIX,gstatic.com,🔎 W-Google
+  - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,githubcopilot.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,microsoft.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,microsoftonline.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,microsoft365.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,office.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,office365.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,office.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,officeapps.live.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,outlook.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,outlook.live.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,hotmail.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,live.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,live.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,onedrive.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,1drv.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,sharepoint.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,sharepointonline.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,skype.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,skypeassets.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,windows.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,windows.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,windowsupdate.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msftconnecttest.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msftncsi.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,microsoftedge.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,microsoftusercontent.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,bing.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,bing.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msn.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,azure.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,azure.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,azureedge.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,azurewebsites.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,azurefd.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,azurestaticapps.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,visualstudio.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,vscode.dev,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,vscode-cdn.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,xbox.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,xboxlive.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,xboxservices.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,gamepass.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,microsoftstore.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,s-microsoft.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msauth.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msauthimages.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msftauth.net,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,msftidentity.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,microsoftgraph.com,🪟 W-Microsoft
+  - DOMAIN-SUFFIX,doubleclick.net,🛑 W-AdBlock
+  - DOMAIN-SUFFIX,googleadservices.com,🛑 W-AdBlock
+  - DOMAIN-SUFFIX,googlesyndication.com,🛑 W-AdBlock
+  - DOMAIN-SUFFIX,app-measurement.com,🛑 W-AdBlock
+  - RULE-SET,ads_domain,🛑 W-AdBlock
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,tencent.com,DIRECT
+  - DOMAIN-SUFFIX,tencent-cloud.com,DIRECT
+  - DOMAIN-SUFFIX,tencentcos.com,DIRECT
+  - DOMAIN-SUFFIX,qpic.cn,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,alipay.com,DIRECT
+  - DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+  - DOMAIN-SUFFIX,boc.cn,DIRECT
+  - DOMAIN-SUFFIX,bankofchina.com,DIRECT
+  - DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+  - DOMAIN-SUFFIX,ccb.com,DIRECT
+  - DOMAIN-SUFFIX,abchina.com,DIRECT
+  - DOMAIN-SUFFIX,bankcomm.com,DIRECT
+  - DOMAIN-SUFFIX,psbc.com,DIRECT
+  - DOMAIN-SUFFIX,cmbchina.com,DIRECT
+  - DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+  - DOMAIN-SUFFIX,citicbank.com,DIRECT
+  - DOMAIN-SUFFIX,cmbc.com.cn,DIRECT
+  - DOMAIN-SUFFIX,cib.com.cn,DIRECT
+  - DOMAIN-SUFFIX,cebbank.com,DIRECT
+  - DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+  - DOMAIN-SUFFIX,pingan.com,DIRECT
+  - DOMAIN-SUFFIX,pinganbank.com.cn,DIRECT
+  - DOMAIN-SUFFIX,cgbchina.com.cn,DIRECT
+  - DOMAIN-SUFFIX,95516.com,DIRECT
+  - DOMAIN-SUFFIX,unionpay.com,DIRECT
+  - DOMAIN-SUFFIX,unionpayintl.com,DIRECT
+  - DOMAIN-SUFFIX,chinapay.com,DIRECT
+  - DOMAIN-SUFFIX,qianjiapp.com,DIRECT
+  - DOMAIN-SUFFIX,xxoojoke.com,DIRECT
+  - DOMAIN-SUFFIX,litangkj.com,DIRECT
+  - DOMAIN-SUFFIX,qianjibillimage.kodo-accelerate.cn-south-1.qiniucs.com,DIRECT
+  - DOMAIN-SUFFIX,coolapk.com,DIRECT
+  - DOMAIN-SUFFIX,coolapkmarket.com,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
+  - DOMAIN-SUFFIX,baidupcs.com,DIRECT
+  - DOMAIN-SUFFIX,bdstatic.com,DIRECT
+  - DOMAIN-SUFFIX,bcebos.com,DIRECT
+  - DOMAIN-SUFFIX,baidustatic.com,DIRECT
+  - DOMAIN-SUFFIX,baiducontent.com,DIRECT
+  - DOMAIN-SUFFIX,bdimg.com,DIRECT
+  - DOMAIN-SUFFIX,bdydns.com,DIRECT
+  - DOMAIN-SUFFIX,meituan.com,DIRECT
+  - DOMAIN-SUFFIX,meituan.net,DIRECT
+  - DOMAIN-SUFFIX,sankuai.com,DIRECT
+  - DOMAIN-SUFFIX,mtyun.com,DIRECT
+  - DOMAIN-SUFFIX,dianping.com,DIRECT
+  - DOMAIN-SUFFIX,maoyan.com,DIRECT
+  - DOMAIN-SUFFIX,neixin.cn,DIRECT
+  - DOMAIN-SUFFIX,swcdn.apple.com,⬇️ W-Apple-Downloads
+  - DOMAIN-SUFFIX,swdownload.apple.com,⬇️ W-Apple-Downloads
+  - DOMAIN-SUFFIX,swscan.apple.com,⬇️ W-Apple-Downloads
+  - DOMAIN-SUFFIX,updates.cdn-apple.com,⬇️ W-Apple-Downloads
+  - DOMAIN-SUFFIX,mesu.apple.com,⬇️ W-Apple-Downloads
+  - DOMAIN-SUFFIX,icloud.com,🍎 W-Apple
+  - DOMAIN-SUFFIX,icloud-content.com,🍎 W-Apple
+  - RULE-SET,apple_domain,🍎 W-Apple
+  - IP-CIDR,17.0.0.0/8,🍎 W-Apple,no-resolve
+  - DOMAIN-SUFFIX,perplexity.ai,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,llama.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,grok.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,x.ai,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,cursor.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,cursor.sh,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,poe.com,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,character.ai,🤖 W-OpenAI
+  - DOMAIN-SUFFIX,manus.im,🤖 W-OpenAI
+  - RULE-SET,tiktok_domain,🎵 W-TikTok
+  - RULE-SET,youtube_domain,▶️ W-YouTube
+  - RULE-SET,google_domain,🔎 W-Google
+  - DOMAIN-SUFFIX,githubusercontent.com,💻 W-Developer
+  - DOMAIN-SUFFIX,githubassets.com,💻 W-Developer
+  - DOMAIN-SUFFIX,raw.githubusercontent.com,💻 W-Developer
+  - DOMAIN-SUFFIX,github.io,💻 W-Developer
+  - DOMAIN-SUFFIX,github.dev,💻 W-Developer
+  - DOMAIN-SUFFIX,githubstatus.com,💻 W-Developer
+  - DOMAIN-SUFFIX,telegram.org,✈️ W-Telegram
+  - DOMAIN-SUFFIX,telegram.me,✈️ W-Telegram
+  - DOMAIN-SUFFIX,t.me,✈️ W-Telegram
+  - DOMAIN-SUFFIX,tdesktop.com,✈️ W-Telegram
+  - DOMAIN-SUFFIX,telegra.ph,✈️ W-Telegram
+  - DOMAIN-SUFFIX,telegram.dog,✈️ W-Telegram
+  - IP-CIDR,91.108.4.0/22,✈️ W-Telegram,no-resolve
+  - IP-CIDR,91.108.8.0/22,✈️ W-Telegram,no-resolve
+  - IP-CIDR,91.108.12.0/22,✈️ W-Telegram,no-resolve
+  - IP-CIDR,91.108.16.0/22,✈️ W-Telegram,no-resolve
+  - IP-CIDR,91.108.20.0/22,✈️ W-Telegram,no-resolve
+  - IP-CIDR,91.108.56.0/22,✈️ W-Telegram,no-resolve
+  - IP-CIDR,149.154.160.0/20,✈️ W-Telegram,no-resolve
+  - IP-CIDR,91.105.192.0/23,✈️ W-Telegram,no-resolve
+  - IP-CIDR,185.76.151.0/24,✈️ W-Telegram,no-resolve
+  - IP-CIDR6,2001:67c:4e8::/48,✈️ W-Telegram,no-resolve
+  - IP-CIDR6,2001:b28:f23c::/48,✈️ W-Telegram,no-resolve
+  - IP-CIDR6,2001:b28:f23d::/48,✈️ W-Telegram,no-resolve
+  - IP-CIDR6,2001:b28:f23f::/48,✈️ W-Telegram,no-resolve
+  - IP-CIDR6,2a0a:f280::/32,✈️ W-Telegram,no-resolve
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - RULE-SET,cn_domain,DIRECT
+  - RULE-SET,cn_ip,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,🌍 W-Overseas
+
+rule-providers:
+  private_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/private.mrs
+  ads_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs
+  youtube_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/youtube.mrs
+  tiktok_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/tiktok.mrs
+  apple_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/apple.mrs
+  cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/cn.mrs
+  private_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/ipcidr/private.mrs
+  cn_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/ipcidr/cn.mrs
+  google_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/google.mrs
