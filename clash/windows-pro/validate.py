@@ -21,6 +21,7 @@ UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, uni
 cfg = yaml.load((root / "watson-clash-v1.0-pro.yaml").read_text(encoding="utf-8-sig"), Loader=UniqueLoader)
 groups = {g["name"]: g for g in cfg["proxy-groups"]}
 assert len(groups) == len(cfg["proxy-groups"])
+assert all(isinstance(g.get("icon"), str) and g["icon"].startswith("https://") for g in groups.values()), "Missing HTTPS group icon"
 builtin = {"DIRECT", "REJECT", "PASS"}
 for name, group in groups.items():
     for target in group.get("proxies", []):

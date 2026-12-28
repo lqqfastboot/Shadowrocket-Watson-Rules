@@ -25,6 +25,12 @@ Raw 地址（用于复制/下载，而不是直接导入无节点订阅）：
 - JS: https://raw.githubusercontent.com/lqqfastboot/Shadowrocket-Watson-Rules/main/clash/windows-pro/watson-clash-v1.0-pro.js
 - YAML: https://raw.githubusercontent.com/lqqfastboot/Shadowrocket-Watson-Rules/main/clash/windows-pro/watson-clash-v1.0-pro.yaml
 
+## 分组图标
+
+34 个策略组均设置 HTTPS `icon`，采用 Qure 彩色图标体系，辅以既有服务图标、国旗及通用图表图标。客户端需支持图标显示且能访问图标 CDN / GitHub Raw；部分 SVG 在旧版客户端可能无法显示，但不影响分流。更新脚本后需重新应用订阅。图标更新不改变分组名称或规则。
+
+来源：[Qure](https://github.com/Koolson/Qure)、[Dashboard Icons](https://github.com/homarr-labs/dashboard-icons)、[kiki](https://github.com/kiki-rgb-00/kiki)、[country-flags](https://github.com/hampusborgos/country-flags)、[Simple Icons](https://github.com/simple-icons/simple-icons)、[Lucide](https://github.com/lucide-icons/lucide)。
+
 ## 策略设计
 
 | 策略 | 默认 | 说明 |

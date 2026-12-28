@@ -95,7 +95,8 @@ function main(config) {
       "include-all": true,
       "empty-fallback": "REJECT",
       "exclude-filter": "(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)",
-      "default-selected": "REJECT"
+      "default-selected": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Lock.png"
     },
     {
       "name": "W-Overseas",
@@ -112,7 +113,8 @@ function main(config) {
         "W-Taiwan",
         "W-Singapore",
         "W-US"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"
     },
     {
       "name": "W-OpenAI",
@@ -123,7 +125,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png"
     },
     {
       "name": "W-Claude",
@@ -134,7 +137,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Claude.png"
     },
     {
       "name": "W-Gemini",
@@ -145,7 +149,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/google-gemini.png"
     },
     {
       "name": "W-X",
@@ -156,7 +161,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/X.png"
     },
     {
       "name": "W-TikTok",
@@ -167,7 +173,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png"
     },
     {
       "name": "W-Meta",
@@ -178,7 +185,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/kiki-rgb-00/kiki/refs/heads/main/Ti/Meta.png"
     },
     {
       "name": "W-Cindy",
@@ -189,7 +197,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png"
     },
     {
       "name": "W-Developer",
@@ -200,7 +209,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png"
     },
     {
       "name": "W-Microsoft",
@@ -211,7 +221,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png"
     },
     {
       "name": "W-Apple",
@@ -222,7 +233,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_2.png"
     },
     {
       "name": "W-Apple 智能与中文 Siri 分流",
@@ -233,7 +245,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_Intelligence.png"
     },
     {
       "name": "W-YouTube",
@@ -245,7 +258,8 @@ function main(config) {
         "W-Vietnam",
         "W-Auto",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png"
     },
     {
       "name": "W-Google",
@@ -256,7 +270,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google.png"
     },
     {
       "name": "W-International-Media",
@@ -268,7 +283,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ForeignMedia.png"
     },
     {
       "name": "W-Telegram",
@@ -279,7 +295,8 @@ function main(config) {
         "W-Sweden",
         "W-Vietnam",
         "W-All"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
     },
     {
       "name": "W-Wise",
@@ -289,7 +306,8 @@ function main(config) {
         "W-Fixed",
         "W-Vietnam",
         "W-US"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/wise.svg"
     },
     {
       "name": "W-IBKR",
@@ -297,7 +315,8 @@ function main(config) {
       "proxies": [
         "W-US",
         "W-US-Other"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/chart-candlestick.svg"
     },
     {
       "name": "W-PayPal",
@@ -305,7 +324,8 @@ function main(config) {
       "proxies": [
         "W-US",
         "W-US-Other"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png"
     },
     {
       "name": "W-Apple-Downloads",
@@ -313,7 +333,8 @@ function main(config) {
       "proxies": [
         "DIRECT",
         "W-Apple"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_Update.png"
     },
     {
       "name": "W-AdBlock",
@@ -321,7 +342,8 @@ function main(config) {
       "proxies": [
         "PASS",
         "REJECT"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png"
     },
     {
       "name": "W-WebRTC",
@@ -329,14 +351,16 @@ function main(config) {
       "proxies": [
         "PASS",
         "REJECT"
-      ]
+      ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Filter.png"
     },
     {
       "name": "W-US",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(美国|United States|USA|\\bUS\\b|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose|坦帕|洛杉矶|纽约)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png"
     },
     {
       "name": "W-US-Other",
@@ -344,63 +368,72 @@ function main(config) {
       "include-all": true,
       "filter": "(?i)(美国|United States|USA|\\bUS\\b|🇺🇸|Florida|Los Angeles|New York|Seattle|San Jose|洛杉矶|纽约)",
       "empty-fallback": "REJECT",
-      "exclude-filter": "(?i)(Tampa|坦帕)"
+      "exclude-filter": "(?i)(Tampa|坦帕)",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States_Map.png"
     },
     {
       "name": "W-Tampa",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(Tampa|坦帕)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/US.png"
     },
     {
       "name": "W-Sweden",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(瑞典|Sweden|Stockholm|斯德哥尔摩|🇸🇪)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/se.svg"
     },
     {
       "name": "W-Vietnam",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(越南|Vietnam|Ho Chi Minh|HCM|\\bVN\\b|🇻🇳)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/vn.svg"
     },
     {
       "name": "W-HongKong",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(香港|Hong Kong|HongKong|\\bHK\\b|🇭🇰)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png"
     },
     {
       "name": "W-Japan",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(日本|Japan|Tokyo|东京|\\bJP\\b|🇯🇵)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png"
     },
     {
       "name": "W-Taiwan",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(台湾|臺灣|Taiwan|\\bTW\\b|🇹🇼)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png"
     },
     {
       "name": "W-Singapore",
       "type": "select",
       "include-all": true,
       "filter": "(?i)(新加坡|狮城|Singapore|\\bSG\\b|🇸🇬)",
-      "empty-fallback": "REJECT"
+      "empty-fallback": "REJECT",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png"
     },
     {
       "name": "W-All",
       "type": "select",
       "include-all": true,
       "empty-fallback": "REJECT",
-      "exclude-filter": "(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)"
+      "exclude-filter": "(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png"
     },
     {
       "name": "W-Auto",
@@ -411,7 +444,8 @@ function main(config) {
       "url": "https://www.gstatic.com/generate_204",
       "interval": 600,
       "tolerance": 80,
-      "lazy": true
+      "lazy": true,
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     }
   ],
   "rules": [

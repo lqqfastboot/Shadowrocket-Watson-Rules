@@ -24,40 +24,40 @@ dns:
   nameserver-policy: {"geosite:cn,private":["https://223.5.5.5/dns-query#DIRECT","https://1.12.12.12/dns-query#DIRECT"],"+.openai.com":["https://1.1.1.1/dns-query#W-OpenAI"],"+.chatgpt.com":["https://1.1.1.1/dns-query#W-OpenAI"],"+.anthropic.com":["https://1.1.1.1/dns-query#W-Claude"],"+.claude.ai":["https://1.1.1.1/dns-query#W-Claude"],"+.x.com":["https://1.1.1.1/dns-query#W-X"],"+.twitter.com":["https://1.1.1.1/dns-query#W-X"],"+.tiktok.com":["https://1.1.1.1/dns-query#W-TikTok"]}
   nameserver: ["https://1.1.1.1/dns-query#W-Overseas","https://8.8.8.8/dns-query#W-Overseas"]
 proxy-groups:
-  - {"name":"W-Fixed","type":"select","proxies":["REJECT","W-Tampa","W-US","W-Sweden","W-Vietnam","W-HongKong","W-Japan","W-Taiwan","W-Singapore"],"include-all":true,"empty-fallback":"REJECT","exclude-filter":"(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)","default-selected":"REJECT"}
-  - {"name":"W-Overseas","type":"select","proxies":["W-Sweden","W-Vietnam","W-Fixed","W-Auto","W-All","W-Tampa","W-HongKong","W-Japan","W-Taiwan","W-Singapore","W-US"]}
-  - {"name":"W-OpenAI","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Claude","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Gemini","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-X","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-TikTok","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Meta","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Cindy","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Developer","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Microsoft","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Apple","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Apple 智能与中文 Siri 分流","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-YouTube","type":"select","proxies":["W-Overseas","W-Fixed","W-Sweden","W-Vietnam","W-Auto","W-All"]}
-  - {"name":"W-Google","type":"select","proxies":["W-Overseas","W-Fixed","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-International-Media","type":"select","proxies":["W-Overseas","W-Auto","W-Fixed","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Telegram","type":"select","proxies":["W-Overseas","W-Fixed","W-Sweden","W-Vietnam","W-All"]}
-  - {"name":"W-Wise","type":"select","proxies":["W-Sweden","W-Fixed","W-Vietnam","W-US"]}
-  - {"name":"W-IBKR","type":"select","proxies":["W-US","W-US-Other"]}
-  - {"name":"W-PayPal","type":"select","proxies":["W-US","W-US-Other"]}
-  - {"name":"W-Apple-Downloads","type":"select","proxies":["DIRECT","W-Apple"]}
-  - {"name":"W-AdBlock","type":"select","proxies":["PASS","REJECT"]}
-  - {"name":"W-WebRTC","type":"select","proxies":["PASS","REJECT"]}
-  - {"name":"W-US","type":"select","include-all":true,"filter":"(?i)(美国|United States|USA|\\bUS\\b|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose|坦帕|洛杉矶|纽约)","empty-fallback":"REJECT"}
-  - {"name":"W-US-Other","type":"select","include-all":true,"filter":"(?i)(美国|United States|USA|\\bUS\\b|🇺🇸|Florida|Los Angeles|New York|Seattle|San Jose|洛杉矶|纽约)","empty-fallback":"REJECT","exclude-filter":"(?i)(Tampa|坦帕)"}
-  - {"name":"W-Tampa","type":"select","include-all":true,"filter":"(?i)(Tampa|坦帕)","empty-fallback":"REJECT"}
-  - {"name":"W-Sweden","type":"select","include-all":true,"filter":"(?i)(瑞典|Sweden|Stockholm|斯德哥尔摩|🇸🇪)","empty-fallback":"REJECT"}
-  - {"name":"W-Vietnam","type":"select","include-all":true,"filter":"(?i)(越南|Vietnam|Ho Chi Minh|HCM|\\bVN\\b|🇻🇳)","empty-fallback":"REJECT"}
-  - {"name":"W-HongKong","type":"select","include-all":true,"filter":"(?i)(香港|Hong Kong|HongKong|\\bHK\\b|🇭🇰)","empty-fallback":"REJECT"}
-  - {"name":"W-Japan","type":"select","include-all":true,"filter":"(?i)(日本|Japan|Tokyo|东京|\\bJP\\b|🇯🇵)","empty-fallback":"REJECT"}
-  - {"name":"W-Taiwan","type":"select","include-all":true,"filter":"(?i)(台湾|臺灣|Taiwan|\\bTW\\b|🇹🇼)","empty-fallback":"REJECT"}
-  - {"name":"W-Singapore","type":"select","include-all":true,"filter":"(?i)(新加坡|狮城|Singapore|\\bSG\\b|🇸🇬)","empty-fallback":"REJECT"}
-  - {"name":"W-All","type":"select","include-all":true,"empty-fallback":"REJECT","exclude-filter":"(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)"}
-  - {"name":"W-Auto","type":"url-test","include-all":true,"empty-fallback":"REJECT","exclude-filter":"(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)","url":"https://www.gstatic.com/generate_204","interval":600,"tolerance":80,"lazy":true}
+  - {"name":"W-Fixed","type":"select","proxies":["REJECT","W-Tampa","W-US","W-Sweden","W-Vietnam","W-HongKong","W-Japan","W-Taiwan","W-Singapore"],"include-all":true,"empty-fallback":"REJECT","exclude-filter":"(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)","default-selected":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Lock.png"}
+  - {"name":"W-Overseas","type":"select","proxies":["W-Sweden","W-Vietnam","W-Fixed","W-Auto","W-All","W-Tampa","W-HongKong","W-Japan","W-Taiwan","W-Singapore","W-US"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"}
+  - {"name":"W-OpenAI","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png"}
+  - {"name":"W-Claude","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Claude.png"}
+  - {"name":"W-Gemini","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/google-gemini.png"}
+  - {"name":"W-X","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/X.png"}
+  - {"name":"W-TikTok","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png"}
+  - {"name":"W-Meta","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/kiki-rgb-00/kiki/refs/heads/main/Ti/Meta.png"}
+  - {"name":"W-Cindy","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bot.png"}
+  - {"name":"W-Developer","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png"}
+  - {"name":"W-Microsoft","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png"}
+  - {"name":"W-Apple","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_2.png"}
+  - {"name":"W-Apple 智能与中文 Siri 分流","type":"select","proxies":["W-Fixed","W-US","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_Intelligence.png"}
+  - {"name":"W-YouTube","type":"select","proxies":["W-Overseas","W-Fixed","W-Sweden","W-Vietnam","W-Auto","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png"}
+  - {"name":"W-Google","type":"select","proxies":["W-Overseas","W-Fixed","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google.png"}
+  - {"name":"W-International-Media","type":"select","proxies":["W-Overseas","W-Auto","W-Fixed","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ForeignMedia.png"}
+  - {"name":"W-Telegram","type":"select","proxies":["W-Overseas","W-Fixed","W-Sweden","W-Vietnam","W-All"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"}
+  - {"name":"W-Wise","type":"select","proxies":["W-Sweden","W-Fixed","W-Vietnam","W-US"],"icon":"https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/wise.svg"}
+  - {"name":"W-IBKR","type":"select","proxies":["W-US","W-US-Other"],"icon":"https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/chart-candlestick.svg"}
+  - {"name":"W-PayPal","type":"select","proxies":["W-US","W-US-Other"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png"}
+  - {"name":"W-Apple-Downloads","type":"select","proxies":["DIRECT","W-Apple"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_Update.png"}
+  - {"name":"W-AdBlock","type":"select","proxies":["PASS","REJECT"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png"}
+  - {"name":"W-WebRTC","type":"select","proxies":["PASS","REJECT"],"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Filter.png"}
+  - {"name":"W-US","type":"select","include-all":true,"filter":"(?i)(美国|United States|USA|\\bUS\\b|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose|坦帕|洛杉矶|纽约)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png"}
+  - {"name":"W-US-Other","type":"select","include-all":true,"filter":"(?i)(美国|United States|USA|\\bUS\\b|🇺🇸|Florida|Los Angeles|New York|Seattle|San Jose|洛杉矶|纽约)","empty-fallback":"REJECT","exclude-filter":"(?i)(Tampa|坦帕)","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States_Map.png"}
+  - {"name":"W-Tampa","type":"select","include-all":true,"filter":"(?i)(Tampa|坦帕)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/US.png"}
+  - {"name":"W-Sweden","type":"select","include-all":true,"filter":"(?i)(瑞典|Sweden|Stockholm|斯德哥尔摩|🇸🇪)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/se.svg"}
+  - {"name":"W-Vietnam","type":"select","include-all":true,"filter":"(?i)(越南|Vietnam|Ho Chi Minh|HCM|\\bVN\\b|🇻🇳)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/vn.svg"}
+  - {"name":"W-HongKong","type":"select","include-all":true,"filter":"(?i)(香港|Hong Kong|HongKong|\\bHK\\b|🇭🇰)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png"}
+  - {"name":"W-Japan","type":"select","include-all":true,"filter":"(?i)(日本|Japan|Tokyo|东京|\\bJP\\b|🇯🇵)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png"}
+  - {"name":"W-Taiwan","type":"select","include-all":true,"filter":"(?i)(台湾|臺灣|Taiwan|\\bTW\\b|🇹🇼)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png"}
+  - {"name":"W-Singapore","type":"select","include-all":true,"filter":"(?i)(新加坡|狮城|Singapore|\\bSG\\b|🇸🇬)","empty-fallback":"REJECT","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png"}
+  - {"name":"W-All","type":"select","include-all":true,"empty-fallback":"REJECT","exclude-filter":"(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)","icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png"}
+  - {"name":"W-Auto","type":"url-test","include-all":true,"empty-fallback":"REJECT","exclude-filter":"(?i)(剩余流量|到期时间|套餐|官网|流量使用|订阅更新)","url":"https://www.gstatic.com/generate_204","interval":600,"tolerance":80,"lazy":true,"icon":"https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"}
 rules:
   - "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve"
   - "DOMAIN,localhost,DIRECT"
