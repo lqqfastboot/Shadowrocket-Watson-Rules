@@ -218,10 +218,8 @@ proxy-groups:
   - name: 🇺🇸 US
     type: select
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
-    proxies:
-      - REJECT
     include-all: true
-    filter: '(?i)(美国|United States|USA|\bUS\b|🇺🇸|Tampa|Florida|Los Angeles|New York|Seattle|San Jose|坦帕|洛杉矶|纽约)'
+    filter: '(?i)(美国|美國|美利坚|美利堅|美西|美东|美東|美中|美南|美北|🇺🇸|United[ _.-]*States|(?:^|[^A-Za-z])(?:USA|US(?:East|West|Central|South|North)?|U[.]S[.]?(?:A[.]?)?)(?:[0-9]+|[^A-Za-z]|$)|(?:^|[ \[\(【|｜/_-])美(?:[0-9]+|[ \]\)】|｜/_-]|$)|Tampa|Florida|Los[ _-]*Angeles|New[ _-]*York|Seattle|San[ _-]*Jose|San[ _-]*Francisco|Dallas|Chicago|Miami|Ashburn|Washington[ _-]*DC|Atlanta|Boston|Phoenix|Las[ _-]*Vegas|Denver|Houston|Buffalo|Portland|Orlando|Detroit|Philadelphia|Sacramento|Salt[ _-]*Lake[ _-]*City|Silicon[ _-]*Valley|Newark|Fremont|California|Virginia|Texas|New[ _-]*Jersey|Oregon|Nevada|Arizona|Illinois|Michigan|Pennsylvania|Massachusetts|Ohio|North[ _-]*Carolina|Georgia[ _-]*US|Colorado|Utah|Kansas|Missouri|Minnesota|Wisconsin|Maryland|Delaware|Connecticut|Rhode[ _-]*Island|Hawaii|Alaska|坦帕|佛罗里达|佛羅里達|洛杉矶|洛杉磯|纽约|紐約|西雅图|西雅圖|圣何塞|聖何塞|圣荷西|聖荷西|旧金山|舊金山|三藩市|达拉斯|達拉斯|芝加哥|迈阿密|邁阿密|阿什本|华盛顿|華盛頓|亚特兰大|亞特蘭大|波士顿|波士頓|凤凰城|鳳凰城|拉斯维加斯|拉斯維加斯|丹佛|休斯敦|休斯顿|休斯頓|波特兰|波特蘭|奥兰多|奧蘭多|底特律|费城|費城|萨克拉门托|薩克拉門托|盐湖城|鹽湖城|硅谷|矽谷|纽瓦克|紐瓦克|弗里蒙特|加利福尼亚|加利福尼亞|弗吉尼亚|弗吉尼亞|德克萨斯|德克薩斯|新泽西|新澤西|夏威夷|阿拉斯加|(?:^|[^A-Za-z])(?:LAX|SFO|JFK|EWR|SEA|SJC|DFW|IAD|ORD|MIA|ATL|BOS|PHX|LAS|MCO|TPA|DEN|IAH|HNL|PHL|DTW)(?:[0-9]+|[^A-Za-z]|$))'
 
   - name: 🇺🇸 Tampa
     type: select
